@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Helmi's 2026 Archive — Night Shifts, Small Ships</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#eef2ff}header{padding:64px 6vw 32px;background:radial-gradient(800px 400px at 20% 0,#3346a8,transparent),radial-gradient(700px 400px at 90% 0,#7c2d6b,transparent)}h1{font-size:clamp(2.4rem,7vw,5.5rem);line-height:.95;margin:.2em 0}.sub{max-width:760px;color:#c7d2fe;font-size:1.15rem}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:24px 6vw}.stat,.card{background:#151b33;border:1px solid #2b3560;border-radius:18px;padding:20px}.num{font-size:2rem;font-weight:800}.controls{padding:8px 6vw;display:flex;gap:10px;flex-wrap:wrap}button,input{background:#1b2342;color:#fff;border:1px solid #3b4780;border-radius:999px;padding:10px 16px}button.active{background:#6d5cff}main{padding:24px 6vw 64px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.tag{color:#a5b4fc;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}.card h3{margin:.4em 0}.card p{color:#cbd5e1;line-height:1.55}footer{padding:32px 6vw;color:#94a3b8}
+</style></head><body>
+<header><div class="tag">DEV New Year Challenge · Build Your 2026 Archive</div><h1>Night shifts,<br>small ships.</h1><p class="sub">I'm Helmi, an e-channel monitoring worker in Jakarta. In 2026 I built in the margins — between rotating shifts and family life — shipping small projects, learning in public, and keeping an honest scoreboard: submissions are not wins, and credits are not cash.</p></header>
+<section class="stats"><div class="stat"><div class="num" id="count">12</div>moments archived</div><div class="stat"><div class="num">34.03347</div>best official Quantum score</div><div class="stat"><div class="num">100–70</div>Agent Cards record</div><div class="stat"><div class="num" id="slot">…</div>Solana slot at visit</div></section>
+<div class="controls"><input id="q" placeholder="Search my 2026…"><button data-f="all" class="active">All</button><button data-f="build">Builds</button><button data-f="learn">Learning</button><button data-f="life">Life</button></div>
+<main><div class="grid" id="grid"></div></main>
+<footer>Built as a single static page. The Solana slot is fetched live from a public RPC endpoint — a tiny timestamp proving this archive was opened in the present, looking back.</footer>
+<script>
+const moments=[
+["build","ShiftProof","A shift-swap proof tool built for rotating-schedule teams like mine, submitted to the AI Build Challenge in December."],
+["build","Stellar OrbitArisan","An on-chain rotating savings circle (arisan) prototype submitted to Stellar Hacks on Dec 28."],
+["build","10-Second Thief","A portrait HTML5 micro-game built for Slapjam #4 — steal in ten seconds, no second chances."],
+["learn","Google Quantum AI","Hourly bundle hunting on Kaggle's Verifiable Quantum Circuit Compilation. Best official score 34.03347 — still far from the prize zone, and I say so plainly."],
+["learn","Dialectica Expert","Answering live research questions under a 20-minute clock, verifying every number before submitting."],
+["build","Agent Cards #2393","A Paladin card tuned through ladder duels to a 100–70 record, Legend league, rank 140."],
+["learn","Bug bounty, honestly","Hunting with local proofs-of-concept only. Zero valid findings is a result too — I report it as zero."],
+["life","E-channel monitoring","Seven people, rotating pagi/siang/malam shifts. Most of my code was written after midnight."],
+["life","Family first","Three kids. One dreams of driving a CC 206 locomotive; I made him a worksheet and a video about it."],
+["build","pr.social micro-tasks","Small free tasks, withdrawn at the minimum, a few thousand rupiah at a time. Tiny, real, mine."],
+["learn","Free-only rule","If it costs money to enter, I skip it. Every 2026 entry here was free to build and submit."],
+["life","2027 goal","Ship fewer, stronger entries. Study the top 10 before building. Never call a submission a win."]];
+const grid=document.getElementById('grid');
+function render(f='all',q=''){grid.innerHTML=moments.filter(m=>(f=='all'||m[0]==f)&&(m[1]+m[2]).toLowerCase().includes(q.toLowerCase())).map(m=>`<article class="card"><div class="tag">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p></article>`).join('')||'<p>No moments match.</p>';document.getElementById('count').textContent=grid.children.length}
+render();
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.f,document.getElementById('q').value)});
+document.getElementById('q').oninput=e=>render(document.querySelector('button.active').dataset.f,e.target.value);
+fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSlot'})}).then(r=>r.json()).then(d=>document.getElementById('slot').textContent=(d.result||'—').toLocaleString()).catch(()=>document.getElementById('slot').textContent='offline');
+</script></body></html>
